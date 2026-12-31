@@ -333,6 +333,38 @@ export function App() {
               isInspecting={isInspecting}
               supportsDirectDiskWrite={supportsDirectDiskWrite}
             />
+
+            <section className="info-section" aria-labelledby="how-it-works-heading">
+              <h2 id="how-it-works-heading" className="info-section__title">
+                Built for FAT32 USB Drives, Multi-Audio Movies &amp; Smart TVs
+              </h2>
+              <div className="info-grid">
+                <article className="info-card">
+                  <h3>Split Multi-GB Videos Losslessly</h3>
+                  <p>
+                    Divide large <code>.mp4</code>, <code>.m4v</code>, or <code>.mov</code>{' '}
+                    files into 1–100 equal playable parts aligned to clean video keyframes,
+                    with live approximate part sizes and FAT32 4 GB limit warnings.
+                  </p>
+                </article>
+                <article className="info-card">
+                  <h3>Keep Only the Audio Tracks You Need</h3>
+                  <p>
+                    Inspect every embedded audio track (language, title, codec, bitrate,
+                    and estimated size) in seconds. Dropping unused dubs often shrinks a
+                    movie enough to fit on FAT32 in a single file.
+                  </p>
+                </article>
+                <article className="info-card">
+                  <h3>Smart TV USB Playback Mode</h3>
+                  <p>
+                    TV-Friendly Mode places the MP4 <code>moov</code> header at the front
+                    (<code>faststart</code>), strips extra chapter/data tracks, and
+                    losslessly patches H.264 Level &gt; 4.1 down to 4.1 without re-encoding.
+                  </p>
+                </article>
+              </div>
+            </section>
           </>
         ) : (
           <div className="workspace-stack">

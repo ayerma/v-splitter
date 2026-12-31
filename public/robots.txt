@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://ayerma.github.io/v-splitter/sitemap.xml

@@ -4,14 +4,94 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta name="color-scheme" content="light dark" />
+    <meta name="robots" content="index, follow" />
+    <title>v-splitter — Free Client-Side MP4 Video Splitter, Audio Track Selector &amp; FAT32 / Smart TV Remuxer</title>
     <meta
       name="description"
-      content="Split large MP4/MOV video files into equal playable parts, select audio tracks, and make them TV & FAT32 friendly — 100% locally in your browser."
+      content="Split large MP4, M4V, and MOV videos (4 GB–50+ GB) into 1–100 equal playable parts for FAT32 USB flash drives, select or remove audio tracks, and make files Smart TV friendly (faststart + H.264 Level 4.1). 100% local in your browser — nothing is uploaded anywhere."
     />
-    <title>v-splitter — Client-Side Video Splitter &amp; Audio Track Selector</title>
+    <link rel="canonical" href="https://ayerma.github.io/v-splitter/" />
+    <link rel="icon" type="image/svg+xml" href="./favicon.svg" />
+
+    <!-- Open Graph -->
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="v-splitter" />
+    <meta property="og:url" content="https://ayerma.github.io/v-splitter/" />
+    <meta
+      property="og:title"
+      content="v-splitter — Free Local MP4 Splitter &amp; Audio Track Selector"
+    />
+    <meta
+      property="og:description"
+      content="Losslessly split multi-GB MP4/MOV files for FAT32 USB drives, strip unwanted audio tracks, and enable Smart TV playback — 100% locally in your browser with zero uploads."
+    />
+
+    <!-- Twitter / X Card -->
+    <meta name="twitter:card" content="summary" />
+    <meta
+      name="twitter:title"
+      content="v-splitter — Free Local MP4 Splitter &amp; Audio Track Selector"
+    />
+    <meta
+      name="twitter:description"
+      content="Split large MP4/MOV files into equal playable parts, pick audio tracks, and fix Smart TV playback locally in your browser. Zero uploads."
+    />
+
+    <!-- Structured Data for Search Engines & AI Agents -->
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "WebApplication",
+        "name": "v-splitter",
+        "url": "https://ayerma.github.io/v-splitter/",
+        "applicationCategory": "MultimediaApplication",
+        "operatingSystem": "Any (Modern Web Browser)",
+        "browserRequirements": "Requires a modern web browser with Web Workers support. Chrome or Edge recommended for direct-to-disk streaming of files over 2 GB.",
+        "isAccessibleForFree": true,
+        "offers": {
+          "@type": "Offer",
+          "price": "0",
+          "priceCurrency": "USD"
+        },
+        "description": "100% client-side streaming MP4, M4V, and MOV video splitter, audio track selector, and Smart TV / FAT32 remuxer. Processes files locally in your browser with zero uploads.",
+        "featureList": [
+          "100% local in-browser processing with zero file uploads",
+          "Streaming support for large 4 GB to 50+ GB MP4, M4V, and MOV files",
+          "Split video into 1 to 100 equal playable parts aligned on clean keyframes",
+          "Live approximate size per part with FAT32 4 GB limit indicator",
+          "Audio track selector to keep or remove individual language tracks",
+          "TV-Friendly Mode: moov faststart header at front, strip extra data/chapter tracks, lossless H.264 Level 4.1 patch"
+        ],
+        "codeRepository": "https://github.com/ayerma/v-splitter"
+      }
+    </script>
   </head>
   <body>
-    <div id="root"></div>
+    <div id="root">
+      <!-- Static fallback content for non-JS crawlers, AI agents, and browsers without JavaScript -->
+      <header style="max-width: 960px; margin: 2rem auto 1rem; padding: 0 1.25rem; font-family: system-ui, sans-serif;">
+        <h1>v-splitter — Client-Side MP4/MOV Video Splitter &amp; Audio Track Selector</h1>
+        <p>
+          <strong>100% Local Processing — Nothing Is Uploaded Anywhere.</strong>
+          Split large MP4, M4V, and MOV video files (4 GB to 50+ GB) into 1–100 equal playable parts
+          for FAT32 USB flash drives, select specific audio tracks, and output Smart TV-friendly MP4
+          files directly in your browser without re-encoding.
+        </p>
+      </header>
+      <main style="max-width: 960px; margin: 0 auto 2rem; padding: 0 1.25rem; font-family: system-ui, sans-serif;">
+        <h2>Key Features</h2>
+        <ul>
+          <li><strong>Zero Uploads, 100% Private:</strong> All track inspection, splitting, and remuxing run locally in your browser using a Web Worker.</li>
+          <li><strong>Handles Multi-GB Files:</strong> Streams chunks directly from disk so even 10–50 GB files use minimal memory.</li>
+          <li><strong>Equal-Part Splitting (1–100 Parts):</strong> Splits on clean video keyframes with live approximate size per part and FAT32 4 GB compatibility alerts.</li>
+          <li><strong>Audio Track Selector:</strong> View all embedded audio languages, codecs, bitrates, and sizes, and keep only the tracks you need.</li>
+          <li><strong>TV-Friendly Mode:</strong> Moves the MP4 <code>moov</code> atom to the front (<code>faststart</code>), removes extra chapter/data tracks, and losslessly patches H.264 Level above 4.1 down to 4.1.</li>
+        </ul>
+        <noscript>
+          <p><strong>JavaScript is required</strong> to run v-splitter interactively in your browser.</p>
+        </noscript>
+      </main>
+    </div>
     <script type="module" src="/src/main.tsx"></script>
   </body>
 </html>

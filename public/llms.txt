@@ -1,0 +1,28 @@
+# v-splitter
+
+> Free, 100% client-side streaming MP4/MOV video splitter, audio track selector, and Smart TV / FAT32 remuxer running directly in the browser with zero uploads.
+
+- **Live App:** https://ayerma.github.io/v-splitter/
+- **Source Code:** https://github.com/ayerma/v-splitter
+- **License / Cost:** Free, open source, no account, no server uploads
+
+## What v-splitter Does
+
+1. **Splits Large MP4 / M4V / MOV Files (4 GB – 50+ GB) for FAT32 USB Drives**
+   - Splits into 1 to 100 equal playable parts aligned to clean video keyframes without re-encoding.
+   - Displays live approximate output size per part and FAT32 (< 4 GiB) compatibility status.
+   - Streams directly from disk via `File.slice()` and directly to disk/USB via the File System Access API (Chrome/Edge) with low O(1) memory usage, plus browser-download fallback for Firefox and Safari.
+
+2. **Audio Track Selector (Shrink Multi-Audio Movies)**
+   - Inspects container headers in seconds without loading multi-GB video data into memory.
+   - Lists every audio track (language, title, codec, channels, sample rate, bitrate, and estimated size).
+   - Lets users uncheck unwanted audio tracks to shrink large multi-dub movies so they often fit in a single FAT32-compatible file without splitting.
+
+3. **TV-Friendly Mode (Smart TV USB Playback Fix)**
+   - Places the MP4 `moov` metadata header at the beginning of every file (`faststart`).
+   - Strips extra data/chapter/subtitle tracks that break embedded Smart TV media players.
+   - Losslessly patches H.264 `level_idc` (> 4.1 -> 4.1) in `avcC` and inline SPS NALUs without re-encoding.
+
+## Privacy Guarantee
+
+All inspection, splitting, and remuxing happen 100% locally on the user's machine inside a browser Web Worker. Video files are never uploaded to any server.
